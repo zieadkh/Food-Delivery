@@ -21,7 +21,8 @@ const collect = (dir) => {
   return files;
 };
 
-const files = collect(new URL('.', import.meta.url).pathname);
+import { fileURLToPath } from 'node:url';
+const files = collect(fileURLToPath(new URL('.', import.meta.url)));
 let failed = 0;
 
 for (const file of files) {

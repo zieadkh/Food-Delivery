@@ -81,6 +81,14 @@ registry.registerPath({
       description: 'Invalid request',
       content: { 'application/json': { schema: ErrorResponseDto } },
     },
+    404: {
+      description: 'Item not found',
+      content: { 'application/json': { schema: ErrorResponseDto } },
+    },
+    409: {
+      description: 'Cart contains items from another restaurant',
+      content: { 'application/json': { schema: ErrorResponseDto } },
+    },
   },
 });
 

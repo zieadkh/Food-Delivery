@@ -17,7 +17,7 @@ export class CartController {
       cart = await cartService.createCartForGuest(guestToken);
     }
 
-    const addedItem = await cartService.addItem(cart.cartId.toString(), String(body.itemId));
+    const addedItem = await cartService.addItem(cart.cartId.toString(), String(body.itemId), body.quantity);
     res.status(HttpStatus.OK).json(ok({ guestToken, cartId: cart.cartId, item: addedItem }));
   });
 

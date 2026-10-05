@@ -19,12 +19,12 @@ export class Cart {
   @Column({ name: 'guest-token', type: 'varchar', length: 255, nullable: true })
   guestToken: string | null;
 
-  @Column({ name: 'customer_id', type: 'int', unique: true })
-  customerId: number;
+  @Column({ name: 'customer_id', type: 'int', unique: true, nullable: true })
+  customerId: number | null;
 
   @OneToOne(() => Customer, (customer) => customer.cart, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'customer_id' })
-  customer: Customer;
+  customer: Customer | null;
 
   @CreateDateColumn({ name: 'created_at', type: 'timestamp' })
   createdAt: Date;
